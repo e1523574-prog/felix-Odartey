@@ -1,0 +1,578 @@
+
+:root {
+    --green: #061d16;
+    --deep-green: #0b3022;
+    --gold: #e6c477;
+    --cream: #fff8e9;
+    --red: #a92935;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--green);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: .7;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Welcome */
+
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at center, #17432e 0%, #061d16 65%);
+    transition: opacity .9s ease, visibility .9s ease;
+}
+
+.welcome-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.welcome-content {
+    max-width: 600px;
+    width: 100%;
+    animation: appear 1.3s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.christmas-icon {
+    font-size: 65px;
+    margin-bottom: 25px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    to { transform: scale(1.1); }
+}
+
+.small-heading,
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.welcome-content h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 12vw, 105px);
+    font-weight: 400;
+    color: var(--gold);
+    margin: 20px 0;
+}
+
+.welcome-subtitle {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #e8e4d9;
+}
+
+.gold-line {
+    width: 75px;
+    height: 2px;
+    background: var(--gold);
+    margin: 28px auto;
+}
+
+button {
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: var(--green);
+    padding: 17px 28px;
+    border-radius: 3px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: transparent;
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+button span {
+    margin-left: 12px;
+    font-size: 17px;
+}
+
+.footer-note {
+    color: #aaa;
+    font-size: 11px;
+    margin-top: 35px;
+}
+
+.welcome-content h3 {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--gold);
+}
+
+/* Main page */
+
+.greeting-page {
+    display: none;
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+    animation: appear 1.2s ease;
+}
+
+.greeting-page.show {
+    display: block;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #ffffff20;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 50px;
+    padding: 75px 0 60px;
+}
+
+.hero-text h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.15;
+    margin-top: 20px;
+    color: var(--cream);
+}
+
+.hero-text h1 span {
+    display: block;
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.15em;
+    font-weight: 400;
+}
+
+.hero-text .gold-line {
+    margin: 28px 0;
+}
+
+.intro {
+    max-width: 450px;
+    font-size: 14px;
+    color: #d4d8d1;
+    line-height: 1.9;
+}
+
+.portrait-wrapper {
+    position: relative;
+    max-width: 390px;
+    width: 100%;
+    margin: auto;
+}
+
+.portrait-frame {
+    padding: 9px;
+    border: 1px solid var(--gold);
+    background: #ffffff08;
+    box-shadow: 0 20px 60px #00000050;
+}
+
+.portrait {
+    display: block;
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    object-position: center top;
+    background: #17432e;
+}
+
+.portrait-decoration {
+    position: absolute;
+    bottom: -22px;
+    right: -20px;
+    color: var(--gold);
+    font-size: 65px;
+}
+
+.message-section {
+    text-align: center;
+    padding: 55px 10px;
+    border-top: 1px solid #ffffff20;
+}
+
+.script-text {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.message-section h2 {
+    font-size: clamp(22px, 4vw, 34px);
+    margin-bottom: 12px;
+}
+
+.official-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.message-card {
+    position: relative;
+    max-width: 720px;
+    margin: 45px auto;
+    padding: 40px;
+    background: #ffffff08;
+    border: 1px solid #e6c47755;
+    line-height: 2;
+    color: #e9e7dc;
+    font-size: 14px;
+}
+
+.quote-mark {
+    display: block;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 55px;
+    line-height: 1;
+}
+
+.closing {
+    text-align: right;
+}
+
+.christmas-wish {
+    margin-top: 45px;
+}
+
+.christmas-wish span {
+    font-size: 35px;
+}
+
+.christmas-wish h3 {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.christmas-wish p {
+    font-size: 12px;
+    color: #d1d1c8;
+}
+
+footer {
+    border-top: 1px solid #ffffff20;
+    text-align: center;
+    padding: 45px 10px 15px;
+}
+
+.footer-star {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+footer p {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin: 15px 0;
+}
+
+footer h2 {
+    font-size: 20px;
+}
+
+footer small {
+    display: block;
+    color: #aaa;
+    margin-top: 8px;
+}
+
+.footer-bottom {
+    margin-top: 40px;
+    padding: 18px 0;
+    border-top: 1px solid #ffffff15;
+    color: #888;
+    font-size: 10px;
+}
+
+@media (max-width: 700px) {
+    .greeting-page {
+        padding: 18px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+        padding: 55px 0;
+    }
+
+    .hero-text .gold-line {
+        margin: 25px auto;
+    }
+
+    .intro {
+        margin: auto;
+    }
+
+    .portrait-wrapper {
+        max-width: 320px;
+    }
+
+    .portrait {
+        height: 380px;
+    }
+
+    .message-card {
+        padding: 25px 20px;
+    }
+
+    .message-card p {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Lively Christmas Welcome Screen */
+
+.welcome-screen {
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #174c32 0%, #09291e 55%, #03130e 100%);
+}
+
+/* Christmas trees */
+
+.tree {
+    position: absolute;
+    bottom: 4%;
+    font-size: clamp(100px, 18vw, 220px);
+    opacity: .9;
+    filter: drop-shadow(0 0 20px #e6c47744);
+    animation: treeGlow 3s infinite alternate;
+    z-index: 1;
+}
+
+.tree-left {
+    left: 2%;
+}
+
+.tree-right {
+    right: 2%;
+}
+
+@keyframes treeGlow {
+    from {
+        filter: drop-shadow(0 0 8px #e6c47733);
+        transform: translateY(0);
+    }
+    to {
+        filter: drop-shadow(0 0 25px #e6c47788);
+        transform: translateY(-10px);
+    }
+}
+
+/* Flying reindeer and sleigh */
+
+.flying-santa {
+    position: absolute;
+    top: 13%;
+    left: -300px;
+    white-space: nowrap;
+    font-size: clamp(30px, 5vw, 55px);
+    z-index: 2;
+    animation: santaFlight 13s linear infinite;
+    filter: drop-shadow(0 5px 12px #000);
+}
+
+@keyframes santaFlight {
+    0% {
+        transform: translateX(0) translateY(15px);
+    }
+    25% {
+        transform: translateX(35vw) translateY(-20px);
+    }
+    50% {
+        transform: translateX(75vw) translateY(10px);
+    }
+    100% {
+        transform: translateX(150vw) translateY(-15px);
+    }
+}
+
+/* Twinkling Christmas lights */
+
+.christmas-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 5px;
+    border-top: 3px solid var(--gold);
+    z-index: 5;
+}
+
+.christmas-lights span {
+    font-size: 16px;
+    animation: lightBlink 1s infinite alternate;
+}
+
+.christmas-lights span:nth-child(even) {
+    animation-delay: .5s;
+}
+
+@keyframes lightBlink {
+    from {
+        opacity: .35;
+        filter: brightness(.7);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1.8);
+    }
+}
+
+/* Welcome content */
+
+.welcome-content {
+    position: relative;
+    z-index: 4;
+    padding: 30px 15px;
+    animation: welcomeEntrance 1.5s ease;
+}
+
+@keyframes welcomeEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.christmas-icon {
+    animation: iconBounce 2s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.welcome-content h1 {
+    text-shadow: 0 0 25px #e6c47766;
+}
+
+.gift-decoration {
+    font-size: 30px;
+    margin-top: 30px;
+    animation: giftBounce 2.5s infinite;
+}
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Keep decorations behind the welcome message on phones */
+
+@media (max-width: 700px) {
+    .tree {
+        font-size: 100px;
+        opacity: .45;
+        bottom: 2%;
+    }
+
+    .tree-left {
+        left: -20px;
+    }
+
+    .tree-right {
+        right: -20px;
+    }
+
+    .flying-santa {
+        top: 15%;
+        font-size: 30px;
+    }
+
+    .welcome-content {
+        padding: 35px 10px;
+    }
+}
